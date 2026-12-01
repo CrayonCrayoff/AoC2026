@@ -4,7 +4,7 @@ from functools import reduce
 
 def parse_input() -> list[int]:
     # with open("../inputs/day01test.txt") as f:
-    with open("../inputs/day01real.txt") as f:
+    with open("day01real.txt") as f:
         output = f.read()
     output = output.splitlines()
     output = map(lambda x: int(x), output)

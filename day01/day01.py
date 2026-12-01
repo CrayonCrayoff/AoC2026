@@ -1,6 +1,6 @@
 def parse_input() -> list[int]:
     # with open("../inputs/day01test.txt") as f:
-    with open("../inputs/day01real.txt") as f:
+    with open("day01real.txt") as f:
         return [int(line) for line in f.read().splitlines()]
 
 def solvept1(puzzle_input: list[int]) -> int:
