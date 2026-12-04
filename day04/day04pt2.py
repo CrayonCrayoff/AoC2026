@@ -7,8 +7,6 @@ def parse_input() -> list[str]:
 
 def is_valid_sequence(barcode, sequence) -> bool:
     sequence_len = len(sequence)
-    if sequence_len == 0:
-        return False
 
     for i in range(sequence_len):
         seq_char = sequence[i]
@@ -28,9 +26,10 @@ def solve(puzzle_input: list[str]) -> int:
     sequence = []
 
     for i in range(len(barcode)):
+        sequence.append(barcode[i])
         if is_valid_sequence(barcode, sequence):
             return len(sequence)
-        sequence.append(barcode[i])
+
 
     return -1  # should be unreachable
 
