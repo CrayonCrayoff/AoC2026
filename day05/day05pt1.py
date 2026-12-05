@@ -6,6 +6,7 @@ def parse_input() -> list[str]:
     with open("day05real.txt") as f:
         return [x[1:len(x)-1] for x in f.read().splitlines()[0].split()]
 
+
 def calculate_result(buttons: list[str]) -> int:
     output = "0"
 
@@ -28,7 +29,7 @@ def calculate_result(buttons: list[str]) -> int:
             b = button[-1]
             output = output.replace(a, b)
         elif button == "oct":  # button of type [oct]
-            output = str(oct(int(output)))[2:]
+            output = str(oct(int(output)))[2:]  # str(oct(int(xyz))) gives back 0oxyz
         elif button == "bksp":  # button of type [bksp]
             output = output[:-1]
             if not output:
@@ -43,14 +44,15 @@ def solve(buttons: list[str]) -> int:
     # BFS to generate all possible button combinations of length <= 3
     queue = deque([[x] for x in buttons])
     while queue:
-        curr_sequence = queue.popleft()
-        possible_sums.add(calculate_result(curr_sequence))
+        curr_button_sequence = queue.popleft()
+        curr_result = calculate_result(curr_button_sequence)
+        possible_sums.add(curr_result)
 
-        if len(curr_sequence) == 3:
+        if len(curr_button_sequence) == 3:
             continue
 
         for button in buttons:
-            queue.append(curr_sequence + [button])
+            queue.append(curr_button_sequence + [button])
 
     return sum(possible_sums)
 
@@ -58,6 +60,7 @@ def solve(buttons: list[str]) -> int:
 def main() -> None:
     puzzle_input = parse_input()
     print(solve(puzzle_input))
+
 
 if __name__ == "__main__":
     main()

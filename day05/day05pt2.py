@@ -1,8 +1,9 @@
-
 def parse_input() -> list[str]:
     # with open("day05test.txt") as f:
     with open("day05real.txt") as f:
+        # extract middle part of buttons (without the square brackets)
         return [x[1:len(x)-1] for x in f.read().splitlines()[0].split()]
+
 
 def perform_button_operation(display: str, button: str) -> str:
     if not button:
@@ -34,7 +35,7 @@ def perform_button_operation(display: str, button: str) -> str:
     return display
 
 
-def solve(puzzle_input) -> int:
+def solve(puzzle_input: list[str]) -> int:
     possible_sums = set()
 
     # iterative DFS to calculate all possible unique results
@@ -47,14 +48,14 @@ def solve(puzzle_input) -> int:
         possible_sums.add(int(curr_display))
 
         for button in puzzle_input:
-            stack.append(perform_button_operation(curr_display, button))
+            next_display = perform_button_operation(curr_display, button)
+            stack.append(next_display)
 
     return sum(possible_sums)
 
 
 def main() -> None:
     puzzle_input = parse_input()
-    print("Expected: 35332647")
     print(solve(puzzle_input))
 
 
